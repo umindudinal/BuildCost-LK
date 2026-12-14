@@ -4,9 +4,6 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowRight,
-  BrickWall,
-  Grid2X2,
-  PaintRoller,
   RotateCcw,
   ChevronDown,
   ChevronUp,
@@ -23,10 +20,10 @@ import { BrandMark } from '@/components/ui/BrandMark';
 
 type TabType = 'WALL' | 'TILE' | 'PAINT';
 
-const TABS: { id: TabType; label: string; icon: React.ElementType }[] = [
-  { id: 'WALL', label: 'Block wall', icon: BrickWall },
-  { id: 'TILE', label: 'Floor tiling', icon: Grid2X2 },
-  { id: 'PAINT', label: 'Painting', icon: PaintRoller },
+const TABS: { id: TabType; code: string; label: string }[] = [
+  { id: 'WALL', code: '01', label: 'Block wall' },
+  { id: 'TILE', code: '02', label: 'Floor tiling' },
+  { id: 'PAINT', code: '03', label: 'Painting' },
 ];
 
 function UnitNumberField({
@@ -61,13 +58,13 @@ function UnitNumberField({
           max={max}
           value={value}
           onChange={(e) => onChange(Number(e.target.value))}
-          className="num block w-full rounded-lg border border-zinc-200 bg-white py-2 pl-3 pr-14 text-sm text-zinc-950 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-colors hover:border-zinc-300 focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-900/10"
+          className="num block w-full rounded-md border border-[#dcd8cf] bg-white py-2 pl-3 pr-14 text-sm text-[#141a21] shadow-[0_1px_1px_rgba(15,41,66,0.03)] transition-colors hover:border-slate-400 focus:border-[#0f2942] focus:outline-none focus:ring-2 focus:ring-[#0f2942]/12"
         />
-        <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center font-mono text-[11px] text-zinc-400">
+        <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center font-mono text-[11px] text-slate-400">
           {unit}
         </span>
       </div>
-      {hint && <p className="mt-1 text-[11px] text-zinc-500">{hint}</p>}
+      {hint && <p className="mt-1 text-[11px] text-slate-500">{hint}</p>}
     </div>
   );
 }
@@ -88,18 +85,18 @@ function ToggleRow({
   return (
     <label
       htmlFor={id}
-      className="flex cursor-pointer items-start justify-between gap-4 rounded-lg border border-zinc-200/90 bg-zinc-50/50 px-3.5 py-3 transition-colors hover:border-zinc-300 hover:bg-zinc-50"
+      className="flex cursor-pointer items-start justify-between gap-4 rounded-md border border-[#e5e2db] bg-[#faf9f7] px-3.5 py-3 transition-colors hover:border-[#cfc9be]"
     >
       <div>
-        <span className="block text-[13px] font-medium text-zinc-900">{label}</span>
-        <span className="mt-0.5 block text-xs text-zinc-500">{description}</span>
+        <span className="block text-[13px] font-medium text-[#141a21]">{label}</span>
+        <span className="mt-0.5 block text-xs text-slate-500">{description}</span>
       </div>
       <input
         id={id}
         type="checkbox"
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
-        className="mt-0.5 h-4 w-4 shrink-0 rounded border-zinc-300 accent-zinc-900"
+        className="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 accent-[#0f2942]"
       />
     </label>
   );
@@ -185,15 +182,18 @@ export default function HomePage() {
     result.netAreaSqFt > 0 ? result.grandTotal / result.netAreaSqFt : 0;
 
   return (
-    <div className="flex min-h-screen flex-col bg-zinc-50">
+    <div className="flex min-h-screen flex-col bg-[#f7f6f3]">
       {/* Top Bar */}
-      <header className="sticky top-0 z-20 border-b border-zinc-200/80 bg-white/85 backdrop-blur-md">
+      <header className="sticky top-0 z-20 border-b border-[#e5e2db] bg-white/90 backdrop-blur-md">
         <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4 sm:px-6">
           <Link href="/">
             <BrandMark />
           </Link>
 
           <nav className="flex items-center gap-2">
+            <Link href="/about" className="btn-ghost hidden sm:inline-flex">
+              About
+            </Link>
             <Link href="/login" className="btn-ghost">
               Sign in
             </Link>
@@ -207,37 +207,33 @@ export default function HomePage() {
 
       {/* Main Content */}
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-10 sm:px-6 sm:py-12">
-        {/* Compact Header */}
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-2.5 py-0.5 text-[11px] font-medium text-zinc-600 shadow-[0_1px_1px_rgba(0,0,0,0.02)]">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-              Sri Lanka benchmark rates · LKR
-            </div>
-            <h1 className="mt-3 text-2xl font-semibold tracking-tight text-zinc-950 sm:text-3xl">
-              Construction cost estimator
-            </h1>
-            <p className="mt-1.5 max-w-xl text-sm text-zinc-600">
-              Calculate material quantities and estimated labour for masonry, tiling, and
-              painting. Save multi-item BOQ projects from your dashboard.
-            </p>
-          </div>
+        {/* Editorial Utility Header */}
+        <div className="border-b border-[#e5e2db] pb-6">
+          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#b45309]">
+            BOQ Quick Estimator · Sri Lanka (LKR)
+          </p>
+          <h1 className="mt-2 text-2xl font-semibold tracking-tight text-[#0f2942] sm:text-3xl">
+            Construction cost &amp; material calculator
+          </h1>
+          <p className="mt-1.5 max-w-2xl text-sm text-slate-600">
+            Estimate quantities and labour costs for block masonry, floor tiling, and interior
+            painting using local unit rates.
+          </p>
         </div>
 
         {/* Calculator Workspace Card */}
-        <div className="card mt-8 overflow-hidden">
+        <div className="card mt-7 overflow-hidden">
           <div className="grid grid-cols-1 lg:grid-cols-12">
             {/* Left: Inputs */}
             <section className="p-5 sm:p-6 lg:col-span-7">
-              {/* Tab Bar + Reset */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-200/80 pb-4">
+              {/* BOQ Section Tabs + Reset */}
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e5e2db] pb-4">
                 <div
-                  className="inline-flex rounded-lg bg-zinc-100/90 p-1"
+                  className="inline-flex rounded-md border border-[#e5e2db] bg-[#f7f6f3] p-0.5"
                   role="tablist"
-                  aria-label="Work category"
+                  aria-label="Work division"
                 >
                   {TABS.map((tab) => {
-                    const Icon = tab.icon;
                     const active = activeTab === tab.id;
                     return (
                       <button
@@ -246,13 +242,19 @@ export default function HomePage() {
                         role="tab"
                         aria-selected={active}
                         onClick={() => setActiveTab(tab.id)}
-                        className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-[13px] font-medium transition-all ${
+                        className={`inline-flex items-center gap-1.5 rounded px-3 py-1.5 text-[13px] font-medium transition-all ${
                           active
-                            ? 'bg-white text-zinc-950 shadow-[0_1px_2px_rgba(0,0,0,0.08)]'
-                            : 'text-zinc-600 hover:text-zinc-950'
+                            ? 'bg-[#0f2942] text-white shadow-[0_1px_2px_rgba(15,41,66,0.18)]'
+                            : 'text-slate-600 hover:text-[#0f2942]'
                         }`}
                       >
-                        <Icon className="h-3.5 w-3.5" strokeWidth={1.75} />
+                        <span
+                          className={`font-mono text-[11px] ${
+                            active ? 'text-amber-300' : 'text-slate-400'
+                          }`}
+                        >
+                          {tab.code}
+                        </span>
                         {tab.label}
                       </button>
                     );
@@ -262,7 +264,7 @@ export default function HomePage() {
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-800"
+                  className="inline-flex items-center gap-1.5 rounded px-2 py-1 text-xs font-medium text-slate-500 transition-colors hover:bg-[#f1efe9] hover:text-[#0f2942]"
                 >
                   <RotateCcw className="h-3 w-3" />
                   Reset
@@ -323,21 +325,21 @@ export default function HomePage() {
                               key={opt.id}
                               type="button"
                               onClick={() => setBlockType(opt.id)}
-                              className={`flex items-start justify-between rounded-lg border px-3.5 py-3 text-left transition-all ${
+                              className={`flex items-start justify-between rounded-md border px-3.5 py-3 text-left transition-all ${
                                 selected
-                                  ? 'border-zinc-900 bg-zinc-50/70 ring-1 ring-zinc-900'
-                                  : 'border-zinc-200 bg-white hover:border-zinc-300'
+                                  ? 'border-[#0f2942] bg-[#eef3f8]/70 ring-1 ring-[#0f2942]'
+                                  : 'border-[#dcd8cf] bg-white hover:border-slate-400'
                               }`}
                             >
                               <div>
-                                <span className="block text-[13px] font-medium text-zinc-950">
+                                <span className="block text-[13px] font-medium text-[#141a21]">
                                   {opt.title}
                                 </span>
-                                <span className="mt-0.5 block text-xs text-zinc-500">
+                                <span className="mt-0.5 block text-xs text-slate-500">
                                   {opt.subtitle}
                                 </span>
                               </div>
-                              <span className="num text-xs font-medium text-zinc-600">
+                              <span className="num text-xs font-medium text-[#0f2942]">
                                 LKR {opt.rate}
                               </span>
                             </button>
@@ -387,8 +389,12 @@ export default function HomePage() {
                       />
                     </div>
 
-                    <div className="rounded-lg border border-zinc-200/80 bg-zinc-50/60 px-3.5 py-3 text-xs text-zinc-600">
-                      Calculated using standard <span className="font-medium text-zinc-900">2ft × 2ft porcelain floor tiles</span> and 25kg polymer tile adhesive bags.
+                    <div className="rounded-md border border-[#e5e2db] bg-[#faf9f7] px-3.5 py-3 text-xs text-slate-600">
+                      Calculated using standard{' '}
+                      <span className="font-medium text-[#141a21]">
+                        2ft × 2ft porcelain floor tiles
+                      </span>{' '}
+                      and 25kg polymer tile adhesive bags.
                     </div>
                   </>
                 )}
@@ -434,22 +440,22 @@ export default function HomePage() {
             </section>
 
             {/* Right: Live Breakdown */}
-            <aside className="flex flex-col justify-between border-t border-zinc-200/80 bg-zinc-50/60 p-5 sm:p-6 lg:col-span-5 lg:border-l lg:border-t-0">
+            <aside className="flex flex-col justify-between border-t border-[#e5e2db] bg-[#faf9f7] p-5 sm:p-6 lg:col-span-5 lg:border-l lg:border-t-0">
               <div>
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <p className="text-xs font-medium uppercase tracking-wider text-zinc-500">
+                    <p className="font-mono text-[11px] font-medium uppercase tracking-wider text-slate-500">
                       Estimated Total
                     </p>
-                    <p className="num mt-1 text-2xl font-semibold tracking-tight text-zinc-950">
+                    <p className="num mt-1 text-2xl font-semibold tracking-tight text-[#0f2942]">
                       {formatLKR(result.grandTotal)}
                     </p>
                   </div>
                   <div className="text-right">
-                    <span className="num inline-block rounded-md bg-white px-2 py-1 text-xs font-medium text-zinc-700 ring-1 ring-inset ring-zinc-200/90">
+                    <span className="num inline-block rounded border border-[#dcd8cf] bg-white px-2 py-0.5 text-xs font-medium text-[#0f2942]">
                       {result.netAreaSqFt} sq ft
                     </span>
-                    <p className="num mt-1 text-[11px] text-zinc-500">
+                    <p className="num mt-1 text-[11px] text-slate-500">
                       {formatLKR(costPerSqFt)} / sq ft
                     </p>
                   </div>
@@ -457,48 +463,48 @@ export default function HomePage() {
 
                 {/* Material vs Labour Ratio Bar */}
                 <div className="mt-4">
-                  <div className="flex h-1.5 w-full overflow-hidden rounded-full bg-zinc-200">
+                  <div className="flex h-1.5 w-full overflow-hidden rounded-full bg-[#e5e2db]">
                     <div
-                      className="bg-zinc-900 transition-all duration-300"
+                      className="bg-[#0f2942] transition-all duration-300"
                       style={{ width: `${materialShare}%` }}
                     />
                     <div
-                      className="bg-zinc-400 transition-all duration-300"
+                      className="bg-[#b45309] transition-all duration-300"
                       style={{ width: `${laborShare}%` }}
                     />
                   </div>
-                  <div className="mt-1.5 flex items-center justify-between text-[11px] text-zinc-500">
+                  <div className="mt-1.5 flex items-center justify-between text-[11px] text-slate-600">
                     <span className="inline-flex items-center gap-1.5">
-                      <span className="h-2 w-2 rounded-full bg-zinc-900" />
+                      <span className="h-2 w-2 rounded-full bg-[#0f2942]" />
                       Materials ({materialShare}%)
                     </span>
                     <span className="inline-flex items-center gap-1.5">
-                      <span className="h-2 w-2 rounded-full bg-zinc-400" />
+                      <span className="h-2 w-2 rounded-full bg-[#b45309]" />
                       Labour ({laborShare}%)
                     </span>
                   </div>
                 </div>
 
                 {/* Itemized List */}
-                <div className="mt-5 border-t border-zinc-200/80 pt-4">
-                  <p className="text-[11px] font-medium uppercase tracking-wider text-zinc-500">
-                    Material breakdown
+                <div className="mt-5 border-t border-[#e5e2db] pt-4">
+                  <p className="font-mono text-[11px] font-medium uppercase tracking-wider text-slate-500">
+                    Material Schedule
                   </p>
-                  <ul className="mt-2.5 divide-y divide-zinc-200/70">
+                  <ul className="mt-2.5 divide-y divide-[#e5e2db]/80">
                     {result.materials.map((item) => (
                       <li
                         key={item.code}
                         className="flex items-start justify-between gap-3 py-2.5 first:pt-1"
                       >
                         <div className="min-w-0">
-                          <p className="truncate text-[13px] font-medium text-zinc-900">
+                          <p className="truncate text-[13px] font-medium text-[#141a21]">
                             {item.name}
                           </p>
-                          <p className="num mt-0.5 text-xs text-zinc-500">
+                          <p className="num mt-0.5 text-xs text-slate-500">
                             {item.quantity} {item.unit} × {formatLKR(item.unitPrice)}
                           </p>
                         </div>
-                        <span className="num shrink-0 text-[13px] font-medium text-zinc-900">
+                        <span className="num shrink-0 text-[13px] font-medium text-[#141a21]">
                           {formatLKR(item.totalPrice)}
                         </span>
                       </li>
@@ -507,16 +513,16 @@ export default function HomePage() {
                 </div>
 
                 {/* Subtotals */}
-                <dl className="mt-3 space-y-1.5 border-t border-zinc-200/80 pt-3.5 text-[13px]">
-                  <div className="flex justify-between text-zinc-600">
+                <dl className="mt-3 space-y-1.5 border-t border-[#e5e2db] pt-3.5 text-[13px]">
+                  <div className="flex justify-between text-slate-600">
                     <dt>Materials subtotal</dt>
-                    <dd className="num font-medium text-zinc-900">
+                    <dd className="num font-medium text-[#141a21]">
                       {formatLKR(result.materialSubtotal)}
                     </dd>
                   </div>
-                  <div className="flex justify-between text-zinc-600">
+                  <div className="flex justify-between text-slate-600">
                     <dt>Estimated labour</dt>
-                    <dd className="num font-medium text-zinc-900">
+                    <dd className="num font-medium text-[#141a21]">
                       {formatLKR(result.estimatedLaborCost)}
                     </dd>
                   </div>
@@ -524,7 +530,7 @@ export default function HomePage() {
               </div>
 
               {/* Action Footer */}
-              <div className="mt-6 border-t border-zinc-200/80 pt-4">
+              <div className="mt-6 border-t border-[#e5e2db] pt-4">
                 <Link href="/projects/new" className="btn-primary w-full">
                   Build full BOQ project
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -539,35 +545,35 @@ export default function HomePage() {
           <button
             type="button"
             onClick={() => setShowRates((prev) => !prev)}
-            className="flex w-full items-center justify-between px-5 py-3.5 text-left transition-colors hover:bg-zinc-50/80"
+            className="flex w-full items-center justify-between px-5 py-3.5 text-left transition-colors hover:bg-[#faf9f7]"
           >
             <div>
-              <span className="text-[13px] font-medium text-zinc-900">
+              <span className="text-[13px] font-medium text-[#0f2942]">
                 Benchmark unit rates used in this calculator
               </span>
-              <span className="ml-2 text-xs text-zinc-500">
-                ({Object.keys(DEFAULT_SL_RATES).length} materials)
+              <span className="ml-2 font-mono text-xs text-slate-500">
+                [{Object.keys(DEFAULT_SL_RATES).length} items]
               </span>
             </div>
             {showRates ? (
-              <ChevronUp className="h-4 w-4 text-zinc-500" />
+              <ChevronUp className="h-4 w-4 text-slate-500" />
             ) : (
-              <ChevronDown className="h-4 w-4 text-zinc-500" />
+              <ChevronDown className="h-4 w-4 text-slate-500" />
             )}
           </button>
 
           {showRates && (
-            <div className="border-t border-zinc-200/80">
-              <div className="grid grid-cols-1 divide-y divide-zinc-100 sm:grid-cols-2 sm:divide-y-0">
+            <div className="border-t border-[#e5e2db]">
+              <div className="grid grid-cols-1 divide-y divide-[#efede7] sm:grid-cols-2 sm:divide-y-0">
                 {Object.entries(DEFAULT_SL_RATES).map(([code, rate]) => (
                   <div
                     key={code}
-                    className="flex items-center justify-between border-b border-zinc-100 px-5 py-2.5 text-[13px] sm:odd:border-r"
+                    className="flex items-center justify-between border-b border-[#efede7] px-5 py-2.5 text-[13px] sm:odd:border-r"
                   >
-                    <span className="text-zinc-700">{rate.name}</span>
-                    <span className="num font-medium text-zinc-950">
+                    <span className="text-slate-700">{rate.name}</span>
+                    <span className="num font-medium text-[#0f2942]">
                       {formatLKR(rate.priceLkr)}{' '}
-                      <span className="font-sans text-xs font-normal text-zinc-400">
+                      <span className="font-sans text-xs font-normal text-slate-400">
                         / {rate.unit}
                       </span>
                     </span>
@@ -580,8 +586,8 @@ export default function HomePage() {
       </main>
 
       {/* Minimal Footer */}
-      <footer className="border-t border-zinc-200/80 bg-white">
-        <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-2 px-4 py-5 text-xs text-zinc-500 sm:flex-row sm:px-6">
+      <footer className="border-t border-[#e5e2db] bg-white">
+        <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-2 px-4 py-5 text-xs text-slate-500 sm:flex-row sm:px-6">
           <span>BuildCost LK — Construction Cost &amp; BOQ Estimator</span>
           <span>Estimates are indicative and vary by district &amp; supplier.</span>
         </div>

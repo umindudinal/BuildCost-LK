@@ -41,26 +41,26 @@ async function ProjectDetailContent({ params }: { params: Promise<{ id: string }
 
   return (
     <>
-      <div className="mt-4 flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+      <div className="mt-4 flex flex-col justify-between gap-4 border-b border-[#e5e2db] pb-5 sm:flex-row sm:items-start">
         <div>
           <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="text-xl font-semibold tracking-tight text-zinc-950 sm:text-2xl">
+            <h1 className="text-xl font-semibold tracking-tight text-[#0f2942] sm:text-2xl">
               {project.title}
             </h1>
-            <span className="inline-flex rounded-md bg-zinc-100 px-2 py-0.5 text-[11px] font-medium capitalize text-zinc-700 ring-1 ring-inset ring-zinc-500/20">
+            <span className="inline-flex rounded bg-[#eef3f8] px-2 py-0.5 text-[11px] font-medium capitalize text-[#0f2942] ring-1 ring-inset ring-[#0f2942]/15">
               {String(project.status || 'active').replace(/_/g, ' ')}
             </span>
           </div>
 
-          <div className="mt-2 flex flex-wrap items-center gap-4 text-xs text-zinc-500">
+          <div className="mt-2 flex flex-wrap items-center gap-4 text-xs text-slate-500">
             {project.location && (
               <span className="inline-flex items-center gap-1">
-                <MapPin className="h-3.5 w-3.5 text-zinc-400" />
+                <MapPin className="h-3.5 w-3.5 text-slate-400" />
                 {project.location}
               </span>
             )}
             <span className="inline-flex items-center gap-1">
-              <Calendar className="h-3.5 w-3.5 text-zinc-400" />
+              <Calendar className="h-3.5 w-3.5 text-slate-400" />
               Created{' '}
               {new Date(project.created_at).toLocaleDateString('en-LK', {
                 year: 'numeric',
@@ -85,27 +85,33 @@ async function ProjectDetailContent({ params }: { params: Promise<{ id: string }
 
       <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <div className="card px-4 py-3.5">
-          <p className="text-xs font-medium text-zinc-500">Materials</p>
-          <p className="num mt-1 text-lg font-semibold text-zinc-950">
+          <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500">
+            Materials
+          </p>
+          <p className="num mt-1 text-lg font-semibold text-[#0f2942]">
             {formatLKR(materialCost)}
           </p>
         </div>
         <div className="card px-4 py-3.5">
-          <p className="text-xs font-medium text-zinc-500">Estimated labour</p>
-          <p className="num mt-1 text-lg font-semibold text-zinc-950">
+          <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500">
+            Estimated labour
+          </p>
+          <p className="num mt-1 text-lg font-semibold text-[#0f2942]">
             {formatLKR(laborCost)}
           </p>
         </div>
         <div className="card px-4 py-3.5">
-          <p className="text-xs font-medium text-zinc-500">
+          <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500">
             Contingency ({contingencyPercent}%)
           </p>
-          <p className="num mt-1 text-lg font-semibold text-zinc-950">
+          <p className="num mt-1 text-lg font-semibold text-[#0f2942]">
             {formatLKR(contingencyAmount)}
           </p>
         </div>
-        <div className="card border-zinc-900 bg-zinc-900 px-4 py-3.5 text-white">
-          <p className="text-xs font-medium text-zinc-400">Grand total</p>
+        <div className="rounded-lg border border-[#0f2942] bg-[#0f2942] px-4 py-3.5 text-white shadow-[0_1px_2px_rgba(15,41,66,0.18)]">
+          <p className="font-mono text-[11px] uppercase tracking-wider text-slate-300">
+            Grand total
+          </p>
           <p className="num mt-1 text-lg font-semibold text-white">
             {formatLKR(grandTotal)}
           </p>
@@ -114,18 +120,18 @@ async function ProjectDetailContent({ params }: { params: Promise<{ id: string }
 
       {project.description && (
         <div className="card mt-6 p-5">
-          <h2 className="text-xs font-medium uppercase tracking-wider text-zinc-500">
+          <h2 className="font-mono text-[11px] font-medium uppercase tracking-wider text-slate-500">
             Scope notes
           </h2>
-          <p className="mt-2 whitespace-pre-line text-sm text-zinc-700">
+          <p className="mt-2 whitespace-pre-line text-sm text-slate-700">
             {project.description}
           </p>
         </div>
       )}
 
       <div className="card mt-6 p-6 text-center">
-        <h2 className="text-sm font-semibold text-zinc-950">BOQ work items</h2>
-        <p className="mx-auto mt-1 max-w-md text-[13px] text-zinc-500">
+        <h2 className="text-sm font-semibold text-[#0f2942]">BOQ work items</h2>
+        <p className="mx-auto mt-1 max-w-md text-[13px] text-slate-500">
           Line-item calculators for masonry, tiling, concrete, and painting will appear here once
           the project items API is connected.
         </p>
@@ -143,14 +149,14 @@ function ProjectDetailSkeleton() {
   return (
     <div className="mt-4 space-y-6">
       <div className="space-y-2">
-        <div className="h-7 w-56 rounded bg-zinc-100" />
-        <div className="h-4 w-40 rounded bg-zinc-100" />
+        <div className="h-7 w-56 rounded bg-[#f1efe9]" />
+        <div className="h-4 w-40 rounded bg-[#f1efe9]" />
       </div>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {[0, 1, 2, 3].map((i) => (
           <div key={i} className="card px-4 py-3.5">
-            <div className="h-3 w-20 rounded bg-zinc-100" />
-            <div className="mt-2 h-6 w-28 rounded bg-zinc-100" />
+            <div className="h-3 w-20 rounded bg-[#f1efe9]" />
+            <div className="mt-2 h-6 w-28 rounded bg-[#f1efe9]" />
           </div>
         ))}
       </div>
@@ -167,7 +173,7 @@ export default function ProjectDetailPage({
     <div>
       <Link
         href="/dashboard"
-        className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-500 transition-colors hover:text-zinc-950"
+        className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 transition-colors hover:text-[#0f2942]"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
         Back to projects

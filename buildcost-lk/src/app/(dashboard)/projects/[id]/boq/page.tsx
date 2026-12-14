@@ -43,48 +43,48 @@ async function ProjectBoqContent({ params }: { params: Promise<{ id: string }> }
     <>
       <Link
         href={`/projects/${project.id}`}
-        className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-500 transition-colors hover:text-zinc-950"
+        className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 transition-colors hover:text-[#0f2942]"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
         Back to project
       </Link>
 
       <div className="card mt-4 overflow-hidden">
-        <div className="border-b border-zinc-200/80 px-6 py-5">
-          <p className="text-[11px] font-medium uppercase tracking-wider text-zinc-500">
+        <div className="border-b border-[#e5e2db] bg-[#faf9f7] px-6 py-5">
+          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#b45309]">
             Bill of Quantities Summary
           </p>
-          <h1 className="mt-1 text-xl font-semibold tracking-tight text-zinc-950">
+          <h1 className="mt-1 text-xl font-semibold tracking-tight text-[#0f2942]">
             {project.title}
           </h1>
           {project.location && (
-            <p className="mt-0.5 text-xs text-zinc-500">{project.location}</p>
+            <p className="mt-0.5 text-xs text-slate-500">{project.location}</p>
           )}
         </div>
 
         <div className="p-6">
-          <dl className="divide-y divide-zinc-200/70 text-sm">
+          <dl className="divide-y divide-[#efede7] text-sm">
             <div className="flex justify-between py-3">
-              <dt className="text-zinc-600">Total material cost</dt>
-              <dd className="num font-medium text-zinc-950">{formatLKR(materialCost)}</dd>
+              <dt className="text-slate-600">Total material cost</dt>
+              <dd className="num font-medium text-[#141a21]">{formatLKR(materialCost)}</dd>
             </div>
             <div className="flex justify-between py-3">
-              <dt className="text-zinc-600">Total estimated labour</dt>
-              <dd className="num font-medium text-zinc-950">{formatLKR(laborCost)}</dd>
+              <dt className="text-slate-600">Total estimated labour</dt>
+              <dd className="num font-medium text-[#141a21]">{formatLKR(laborCost)}</dd>
             </div>
             <div className="flex justify-between py-3">
-              <dt className="text-zinc-600">Base subtotal</dt>
-              <dd className="num font-medium text-zinc-950">{formatLKR(subtotal)}</dd>
+              <dt className="text-slate-600">Base subtotal</dt>
+              <dd className="num font-medium text-[#141a21]">{formatLKR(subtotal)}</dd>
             </div>
             <div className="flex justify-between py-3">
-              <dt className="text-zinc-600">Contingency ({contingencyPercent}%)</dt>
-              <dd className="num font-medium text-zinc-950">
+              <dt className="text-slate-600">Contingency ({contingencyPercent}%)</dt>
+              <dd className="num font-medium text-[#141a21]">
                 {formatLKR(contingencyAmount)}
               </dd>
             </div>
             <div className="flex justify-between pt-4 text-base font-semibold">
-              <dt className="text-zinc-950">Grand Total</dt>
-              <dd className="num text-zinc-950">{formatLKR(grandTotal)}</dd>
+              <dt className="text-[#0f2942]">Grand Total</dt>
+              <dd className="num text-[#0f2942]">{formatLKR(grandTotal)}</dd>
             </div>
           </dl>
         </div>
@@ -95,11 +95,11 @@ async function ProjectBoqContent({ params }: { params: Promise<{ id: string }> }
 
 function BoqSkeleton() {
   return (
-    <div className="card mt-8 p-6 space-y-4">
-      <div className="h-5 w-48 rounded bg-zinc-100" />
-      <div className="h-4 w-full rounded bg-zinc-100" />
-      <div className="h-4 w-full rounded bg-zinc-100" />
-      <div className="h-4 w-3/4 rounded bg-zinc-100" />
+    <div className="card mt-8 space-y-4 p-6">
+      <div className="h-5 w-48 rounded bg-[#f1efe9]" />
+      <div className="h-4 w-full rounded bg-[#f1efe9]" />
+      <div className="h-4 w-full rounded bg-[#f1efe9]" />
+      <div className="h-4 w-3/4 rounded bg-[#f1efe9]" />
     </div>
   );
 }

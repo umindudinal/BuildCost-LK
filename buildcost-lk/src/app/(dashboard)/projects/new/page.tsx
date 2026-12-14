@@ -53,17 +53,17 @@ export default function NewProjectPage() {
     <div className="mx-auto max-w-2xl">
       <Link
         href="/dashboard"
-        className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-500 transition-colors hover:text-zinc-950"
+        className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 transition-colors hover:text-[#0f2942]"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
         Back to projects
       </Link>
 
       <div className="mt-4">
-        <h1 className="text-xl font-semibold tracking-tight text-zinc-950 sm:text-2xl">
+        <h1 className="text-xl font-semibold tracking-tight text-[#0f2942] sm:text-2xl">
           New project
         </h1>
-        <p className="mt-1 text-[13px] text-zinc-500">
+        <p className="mt-1 text-[13px] text-slate-500">
           Set up your project details and contingency buffer to start building your BOQ.
         </p>
       </div>
@@ -79,7 +79,7 @@ export default function NewProjectPage() {
         <div className="space-y-5 p-5 sm:p-6">
           <div>
             <label className="label" htmlFor="title">
-              Project title <span className="text-zinc-400">*</span>
+              Project title <span className="text-[#b45309]">*</span>
             </label>
             <input
               id="title"
@@ -120,9 +120,9 @@ export default function NewProjectPage() {
                     max={30}
                     value={contingencyPercent}
                     onChange={(e) => setContingencyPercent(Number(e.target.value))}
-                    className="num block w-full rounded-lg border border-zinc-200 bg-white py-2 pl-3 pr-8 text-sm text-zinc-950 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-colors hover:border-zinc-300 focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-900/10"
+                    className="num block w-full rounded-md border border-[#dcd8cf] bg-white py-2 pl-3 pr-8 text-sm text-[#141a21] shadow-[0_1px_1px_rgba(15,41,66,0.03)] transition-colors hover:border-slate-400 focus:border-[#0f2942] focus:outline-none focus:ring-2 focus:ring-[#0f2942]/12"
                   />
-                  <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center font-mono text-xs text-zinc-400">
+                  <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center font-mono text-xs text-slate-400">
                     %
                   </span>
                 </div>
@@ -132,10 +132,10 @@ export default function NewProjectPage() {
                       key={preset}
                       type="button"
                       onClick={() => setContingencyPercent(preset)}
-                      className={`num rounded-md px-2 py-1.5 text-xs font-medium transition-colors ${
+                      className={`num rounded px-2 py-1.5 text-xs font-medium transition-colors ${
                         contingencyPercent === preset
-                          ? 'bg-zinc-900 text-white'
-                          : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200 hover:text-zinc-950'
+                          ? 'bg-[#0f2942] text-white'
+                          : 'bg-[#f1efe9] text-slate-600 hover:bg-[#e5e2db] hover:text-[#0f2942]'
                       }`}
                     >
                       {preset}%
@@ -143,7 +143,7 @@ export default function NewProjectPage() {
                   ))}
                 </div>
               </div>
-              <p className="mt-1.5 text-xs text-zinc-500">
+              <p className="mt-1.5 text-xs text-slate-500">
                 Buffer for material price fluctuations. 10% is standard.
               </p>
             </div>
@@ -164,7 +164,7 @@ export default function NewProjectPage() {
           </div>
         </div>
 
-        <div className="flex items-center justify-end gap-2.5 border-t border-zinc-200/80 bg-zinc-50/70 px-5 py-3.5 sm:px-6">
+        <div className="flex items-center justify-end gap-2.5 border-t border-[#e5e2db] bg-[#faf9f7] px-5 py-3.5 sm:px-6">
           <Link href="/dashboard" className="btn-secondary">
             Cancel
           </Link>

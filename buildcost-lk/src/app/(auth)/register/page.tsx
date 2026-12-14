@@ -25,7 +25,6 @@ export default function RegisterPage() {
     setError(null);
 
     try {
-      // 1. Sign up with Supabase Auth
       const { data: authData, error: authError } = await supabase.auth.signUp({
         email,
         password,
@@ -39,7 +38,6 @@ export default function RegisterPage() {
 
       if (authError) throw authError;
 
-      // 2. Insert profile record into public.users table
       if (authData.user) {
         const { error: profileError } = await supabase.from('users').insert({
           id: authData.user.id,
@@ -63,11 +61,11 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-zinc-50 px-4 py-8">
+    <div className="flex min-h-screen flex-col bg-[#f7f6f3] px-4 py-8">
       <div className="mx-auto w-full max-w-sm">
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-500 transition-colors hover:text-zinc-900"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 transition-colors hover:text-[#0f2942]"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Back to calculator
@@ -82,10 +80,10 @@ export default function RegisterPage() {
         </div>
 
         <div className="card p-6 sm:p-7">
-          <h1 className="text-lg font-semibold tracking-tight text-zinc-950">
+          <h1 className="text-lg font-semibold tracking-tight text-[#0f2942]">
             Create an account
           </h1>
-          <p className="mt-1 text-[13px] text-zinc-500">
+          <p className="mt-1 text-[13px] text-slate-500">
             Save projects, customize rates, and generate BOQs.
           </p>
 
@@ -143,13 +141,13 @@ export default function RegisterPage() {
                   placeholder="Minimum 6 characters"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="block w-full rounded-lg border border-zinc-200 bg-white py-2 pl-3 pr-10 text-sm text-zinc-950 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-colors placeholder:text-zinc-400 hover:border-zinc-300 focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-900/10"
+                  className="block w-full rounded-md border border-[#dcd8cf] bg-white py-2 pl-3 pr-10 text-sm text-[#141a21] shadow-[0_1px_1px_rgba(15,41,66,0.03)] transition-colors placeholder:text-slate-400 hover:border-slate-400 focus:border-[#0f2942] focus:outline-none focus:ring-2 focus:ring-[#0f2942]/12"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  className="absolute inset-y-0 right-0 flex items-center px-3 text-zinc-400 transition-colors hover:text-zinc-700"
+                  className="absolute inset-y-0 right-0 flex items-center px-3 text-slate-400 transition-colors hover:text-[#0f2942]"
                 >
                   {showPassword ? (
                     <EyeOff className="h-4 w-4" strokeWidth={1.75} />
@@ -173,16 +171,16 @@ export default function RegisterPage() {
                       key={opt.id}
                       type="button"
                       onClick={() => setRole(opt.id)}
-                      className={`rounded-lg border px-3 py-2.5 text-left transition-all ${
+                      className={`rounded-md border px-3 py-2.5 text-left transition-all ${
                         active
-                          ? 'border-zinc-900 bg-zinc-50 ring-1 ring-zinc-900'
-                          : 'border-zinc-200 bg-white hover:border-zinc-300'
+                          ? 'border-[#0f2942] bg-[#eef3f8]/70 ring-1 ring-[#0f2942]'
+                          : 'border-[#dcd8cf] bg-white hover:border-slate-400'
                       }`}
                     >
-                      <span className="block text-[13px] font-medium text-zinc-950">
+                      <span className="block text-[13px] font-medium text-[#141a21]">
                         {opt.title}
                       </span>
-                      <span className="block text-[11px] text-zinc-500">{opt.desc}</span>
+                      <span className="block text-[11px] text-slate-500">{opt.desc}</span>
                     </button>
                   );
                 })}
@@ -196,9 +194,9 @@ export default function RegisterPage() {
           </form>
         </div>
 
-        <p className="mt-5 text-center text-[13px] text-zinc-500">
+        <p className="mt-5 text-center text-[13px] text-slate-500">
           Already have an account?{' '}
-          <Link href="/login" className="font-medium text-zinc-950 hover:underline">
+          <Link href="/login" className="font-medium text-[#0f2942] hover:underline">
             Sign in
           </Link>
         </p>

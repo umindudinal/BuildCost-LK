@@ -1,23 +1,29 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fafafa;
-  --foreground: #09090b;
+  --background: #f7f6f3;
+  --foreground: #141a21;
   --surface: #ffffff;
-  --muted: #71717a;
-  --border: #e4e4e7;
-  --accent: #18181b;
-  --accent-hover: #27272a;
+  --surface-subtle: #f1efe9;
+  --border: #e5e2db;
+  --navy: #0f2942;
+  --navy-hover: #173a5e;
+  --navy-soft: #eef3f8;
+  --copper: #b45309;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-surface: var(--surface);
-  --color-accent: var(--accent);
-  --color-accent-hover: var(--accent-hover);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-line: var(--border);
+  --color-navy: var(--navy);
+  --color-navy-hover: var(--navy-hover);
+  --color-navy-soft: var(--navy-soft);
+  --color-copper: var(--copper);
+  --font-sans: var(--font-ibm-sans);
+  --font-mono: var(--font-ibm-mono);
 }
 
 html {
@@ -28,41 +34,41 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--font-ibm-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 ::selection {
-  background: #18181b;
+  background: #0f2942;
   color: #ffffff;
 }
 
 @layer components {
   .label {
-    @apply block text-[13px] font-medium text-zinc-700;
+    @apply block text-[13px] font-medium text-slate-700;
   }
 
   .input {
-    @apply mt-1.5 block w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-950 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-colors placeholder:text-zinc-400 hover:border-zinc-300 focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-900/10;
+    @apply mt-1.5 block w-full rounded-md border border-[#dcd8cf] bg-white px-3 py-2 text-sm text-[#141a21] shadow-[0_1px_1px_rgba(15,41,66,0.03)] transition-colors placeholder:text-slate-400 hover:border-slate-400 focus:border-[#0f2942] focus:outline-none focus:ring-2 focus:ring-[#0f2942]/12;
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-zinc-900 px-3.5 py-2 text-[13px] font-medium text-white shadow-[0_1px_2px_rgba(0,0,0,0.12)] transition-all hover:bg-zinc-800 active:scale-[0.99] disabled:pointer-events-none disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-[#0f2942] px-3.5 py-2 text-[13px] font-medium text-white shadow-[0_1px_2px_rgba(15,41,66,0.18)] transition-all hover:bg-[#173a5e] active:scale-[0.99] disabled:pointer-events-none disabled:opacity-50;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-zinc-200 bg-white px-3.5 py-2 text-[13px] font-medium text-zinc-700 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-colors hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-950 active:scale-[0.99] disabled:pointer-events-none disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-[#dcd8cf] bg-white px-3.5 py-2 text-[13px] font-medium text-slate-700 shadow-[0_1px_1px_rgba(15,41,66,0.03)] transition-colors hover:border-slate-400 hover:bg-[#f7f6f3] hover:text-[#141a21] active:scale-[0.99] disabled:pointer-events-none disabled:opacity-50;
   }
 
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-950 disabled:pointer-events-none disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-3 py-2 text-[13px] font-medium text-slate-600 transition-colors hover:bg-[#ece9e2] hover:text-[#141a21] disabled:pointer-events-none disabled:opacity-50;
   }
 
   .card {
-    @apply rounded-xl border border-zinc-200/90 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04)];
+    @apply rounded-lg border border-[#e5e2db] bg-white shadow-[0_1px_2px_rgba(15,41,66,0.04)];
   }
 
   .alert-error {
-    @apply flex items-start gap-2.5 rounded-lg border border-red-200/90 bg-red-50/80 px-3.5 py-2.5 text-[13px] text-red-700;
+    @apply flex items-start gap-2.5 rounded-md border border-red-200/90 bg-red-50/90 px-3.5 py-2.5 text-[13px] text-red-800;
   }
 
   .num {
