@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { HardHat, Mail, Lock, User, Loader2, AlertCircle } from 'lucide-react';
+import { Loader2, AlertCircle } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 
 export default function RegisterPage() {
@@ -54,135 +54,105 @@ export default function RegisterPage() {
       router.push('/dashboard');
       router.refresh();
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : 'ලියාපදිංචි වීමේදී දෝෂයක් ඇති විය.');
+      setError(err instanceof Error ? err.message : 'Could not create the account.');
     } finally {
       setLoading(false);
     }
   };
 
+  const roleClass = (active: boolean) =>
+    `rounded-md border px-3 py-2 text-sm transition-colors ${
+      active
+        ? 'border-accent bg-blue-50 font-medium text-accent'
+        : 'border-stone-300 bg-white text-stone-700 hover:bg-stone-100'
+    }`;
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-12">
-      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
-        {/* Brand Header */}
-        <div className="mb-8 text-center">
-          <Link href="/" className="inline-flex items-center gap-2">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500 text-white">
-              <HardHat className="h-6 w-6" />
-            </div>
-            <span className="text-2xl font-bold text-slate-900">
-              BuildCost<span className="text-amber-600">LK</span>
-            </span>
-          </Link>
-          <h1 className="mt-4 text-xl font-bold text-slate-900">නව ගිණුමක් සාදන්න</h1>
-          <p className="mt-1 text-sm text-slate-500">
-            ඔබේ ඉදිකිරීම් ඇස්තමේන්තු (BOQ) සුරක්ෂිතව තබා ගන්න
-          </p>
-        </div>
+    <div className="flex min-h-screen items-center justify-center px-4 py-12">
+      <div className="w-full max-w-sm">
+        <Link href="/" className="text-lg font-semibold tracking-tight">
+          BuildCost LK
+        </Link>
+        <h1 className="mt-6 text-2xl font-semibold tracking-tight">Create an account</h1>
+        <p className="mt-1 text-sm text-stone-500">Save and revisit your estimates.</p>
 
         {error && (
-          <div className="mb-5 flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+          <div className="alert-error mt-5">
             <AlertCircle className="h-4 w-4 shrink-0" />
             <span>{error}</span>
           </div>
         )}
 
-        <form onSubmit={handleRegister} className="space-y-4">
+        <form onSubmit={handleRegister} className="mt-6 space-y-4">
           <div>
-            <label className="block text-xs font-semibold uppercase text-slate-600">
-              සම්පූර්ණ නම (Full Name)
-            </label>
-            <div className="relative mt-1.5">
-              <User className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
-              <input
-                type="text"
-                required
-                placeholder="Umindu Dinal"
-                value={fullName}
-                onChange={(e) => setFullName(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 py-2 pl-10 pr-3 text-sm focus:border-amber-500 focus:outline-none"
-              />
-            </div>
+            <label className="label" htmlFor="name">Full name</label>
+            <input
+              id="name"
+              type="text"
+              required
+              value={fullName}
+              onChange={(e) => setFullName(e.target.value)}
+              className="input"
+            />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase text-slate-600">
-              Email ලිපිනය
-            </label>
-            <div className="relative mt-1.5">
-              <Mail className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
-              <input
-                type="email"
-                required
-                placeholder="you@example.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 py-2 pl-10 pr-3 text-sm focus:border-amber-500 focus:outline-none"
-              />
-            </div>
+            <label className="label" htmlFor="email">Email</label>
+            <input
+              id="email"
+              type="email"
+              required
+              placeholder="you@example.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="input"
+            />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase text-slate-600">
-              මුරපදය (Password)
-            </label>
-            <div className="relative mt-1.5">
-              <Lock className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
-              <input
-                type="password"
-                required
-                minLength={6}
-                placeholder="••••••••"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 py-2 pl-10 pr-3 text-sm focus:border-amber-500 focus:outline-none"
-              />
-            </div>
+            <label className="label" htmlFor="password">Password</label>
+            <input
+              id="password"
+              type="password"
+              required
+              minLength={6}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="input"
+            />
+            <p className="mt-1 text-xs text-stone-500">At least 6 characters.</p>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase text-slate-600">
-              ඔබ කවුද? (Account Type)
-            </label>
-            <div className="mt-1.5 grid grid-cols-2 gap-3">
+            <span className="label">I am a</span>
+            <div className="mt-1 grid grid-cols-2 gap-2">
               <button
                 type="button"
                 onClick={() => setRole('homeowner')}
-                className={`rounded-lg border py-2 text-xs font-semibold transition ${
-                  role === 'homeowner'
-                    ? 'border-amber-500 bg-amber-50 text-amber-900'
-                    : 'border-slate-200 text-slate-600 hover:bg-slate-50'
-                }`}
+                className={roleClass(role === 'homeowner')}
               >
-                නිවාස හිමියෙක් (Homeowner)
+                Homeowner
               </button>
               <button
                 type="button"
                 onClick={() => setRole('contractor')}
-                className={`rounded-lg border py-2 text-xs font-semibold transition ${
-                  role === 'contractor'
-                    ? 'border-amber-500 bg-amber-50 text-amber-900'
-                    : 'border-slate-200 text-slate-600 hover:bg-slate-50'
-                }`}
+                className={roleClass(role === 'contractor')}
               >
-                කොන්ත්‍රාත්කරුවෙක් (Contractor)
+                Contractor
               </button>
             </div>
           </div>
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg bg-slate-900 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:opacity-50"
-          >
+          <button type="submit" disabled={loading} className="btn-primary w-full">
             {loading && <Loader2 className="h-4 w-4 animate-spin" />}
-            {loading ? 'ගිණුම සාදමින් පවතී...' : 'Register වන්න'}
+            {loading ? 'Creating account...' : 'Create account'}
           </button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-slate-600">
-          දැනටමත් ගිණුමක් තිබේද?{' '}
-          <Link href="/login" className="font-semibold text-amber-600 hover:underline">
-            Sign In වන්න
+        <p className="mt-6 text-sm text-stone-600">
+          Already registered?{' '}
+          <Link href="/login" className="font-medium text-accent hover:underline">
+            Sign in
           </Link>
         </p>
       </div>

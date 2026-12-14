@@ -18,7 +18,7 @@ export async function createClient() {
               cookieStore.set(name, value, options)
             );
           } catch {
-            // Server Component එකකින් call කළ විට cookie set කිරීම මඟහැරේ (Middleware මගින් එය හසුරුවයි)
+            // Called from a Server Component: setting cookies is skipped (middleware handles it)
           }
         },
       },
