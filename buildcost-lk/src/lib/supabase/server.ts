@@ -1,7 +1,9 @@
 import { createServerClient } from '@supabase/ssr';
+import { io } from 'next/cache';
 import { cookies } from 'next/headers';
 
 export async function createClient() {
+  await io();
   const cookieStore = await cookies();
 
   return createServerClient(
@@ -18,7 +20,7 @@ export async function createClient() {
               cookieStore.set(name, value, options)
             );
           } catch {
-            // Called from a Server Component: setting cookies is skipped (middleware handles it)
+            // Called from a Server Component: setting cookies is skipped (proxy handles it)
           }
         },
       },
