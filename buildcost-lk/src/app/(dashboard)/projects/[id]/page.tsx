@@ -72,7 +72,7 @@ async function ProjectDetailContent({ params }: { params: Promise<{ id: string }
         </div>
 
         <div className="flex items-center gap-2">
-          <Link href="/" className="btn-secondary">
+          <Link href="/calculator" className="btn-secondary">
             <Calculator className="h-3.5 w-3.5" />
             Quick calculator
           </Link>

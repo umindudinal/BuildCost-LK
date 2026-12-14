@@ -11,7 +11,7 @@ const WORKSPACE_NAV = [
   { href: '/rates', label: 'Material rates', icon: Banknote },
 ];
 
-const TOOLS_NAV = [{ href: '/', label: 'Quick calculator', icon: Calculator }];
+const TOOLS_NAV = [{ href: '/calculator', label: 'Quick calculator', icon: Calculator }];
 
 function isRouteActive(pathname: string, href: string) {
   if (href === '/') return pathname === '/';
